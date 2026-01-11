@@ -1,0 +1,5 @@
+Model,Accuracy,Precision (Macro),Recall (Macro),F1-Score (Macro),F1-Score (Weighted),Samples
+TCN,96.50,48.25,50.00,49.11,94.77,1769
+LSTM,96.50,48.25,50.00,49.11,94.77,1769
+GRU,96.50,48.25,50.00,49.11,94.77,1769
+CNN-GRU,96.50,48.25,50.00,49.11,94.77,1769
