@@ -1,0 +1,2 @@
+data_path,test_size,val_size,random_state,models,knn_neighbors,knn_weights,rf_n_estimators,rf_max_depth,dt_max_depth,dt_criterion,svm_kernel,svm_c,lr_c,lr_max_iter,lr_solver,gb_n_estimators,gb_learning_rate,mlp_hidden_layers,mlp_activation,mlp_optimizer,mlp_learning_rate,mlp_epochs,mlp_batch_size,results_dir,save_models,verbose
+3_phase_different_faults_simulation.csv,0.2,0.1,42,"['knn', 'naive_bayes', 'random_forest', 'logistic_regression', 'svm']",5,uniform,100,,,gini,rbf,1.0,1.0,1000,lbfgs,100,0.1,"[100, 50]",relu,adam,0.001,200,32,results,False,1
