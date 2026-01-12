@@ -1,0 +1,109 @@
+fold_id,test_event_id,test_fault_type,n_test,set_name,accuracy,precision_macro,recall_macro,f1_macro,f1_weighted,precision_per_class,recall_per_class,f1_per_class,per_class_accuracy,confusion_matrix,classification_report,n_samples
+0,0,No fault,1937,Test,0.8389261744966443,0.3333333333333333,0.28109323646427953,0.3049924924924925,0.9102537940625188,[1. 0. 0. 0. 0. 0.],[0.84327971 0.         0.         0.         0.         0.        ],[0.91497748 0.         0.         0.         0.         0.        ],[0.84327971 0.         0.         0.         0.         0.        ],"[[1625    0    0    0  302    0]
+ [   0    0    0    0    0    0]
+ [   0    0    0    0   10    0]
+ [   0    0    0    0    0    0]
+ [   0    0    0    0    0    0]
+ [   0    0    0    0    0    0]]","                     precision    recall  f1-score   support
+
+           No fault       1.00      0.84      0.91      1927
+  overvoltage fault       0.00      0.00      0.00         0
+ single phase fault       0.00      0.00      0.00        10
+ undervoltage fault       0.00      0.00      0.00         0
+winding break fault       0.00      0.00      0.00         0
+ windingshort fault       0.00      0.00      0.00         0
+
+           accuracy                           0.84      1937
+          macro avg       0.17      0.14      0.15      1937
+       weighted avg       0.99      0.84      0.91      1937
+",1937
+1,1,single phase fault,62,Test,0.0,0.0,0.0,0.0,0.0,[0. 0. 0. 0. 0. 0.],[0. 0. 0. 0. 0. 0.],[0. 0. 0. 0. 0. 0.],[0. 0. 0. 0. 0. 0.],"[[ 0  0  0  0 10  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0 52  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]]","                     precision    recall  f1-score   support
+
+           No fault       0.00      0.00      0.00      10.0
+  overvoltage fault       0.00      0.00      0.00       0.0
+ single phase fault       0.00      0.00      0.00      52.0
+ undervoltage fault       0.00      0.00      0.00       0.0
+winding break fault       0.00      0.00      0.00       0.0
+ windingshort fault       0.00      0.00      0.00       0.0
+
+           accuracy                           0.00      62.0
+          macro avg       0.00      0.00      0.00      62.0
+       weighted avg       0.00      0.00      0.00      62.0
+",62
+2,3,windingshort fault,62,Test,0.1774193548387097,0.3333333333333333,0.07051282051282051,0.1164021164021164,0.2928827444956477,[0. 0. 0. 0. 0. 1.],[0.         0.         0.         0.         0.         0.21153846],[0.         0.         0.         0.         0.         0.34920635],[0.         0.         0.         0.         0.         0.21153846],"[[ 0 10  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 2 39  0  0  0 11]]","                     precision    recall  f1-score   support
+
+           No fault       0.00      0.00      0.00        10
+  overvoltage fault       0.00      0.00      0.00         0
+ single phase fault       0.00      0.00      0.00         0
+ undervoltage fault       0.00      0.00      0.00         0
+winding break fault       0.00      0.00      0.00         0
+ windingshort fault       1.00      0.21      0.35        52
+
+           accuracy                           0.18        62
+          macro avg       0.17      0.04      0.06        62
+       weighted avg       0.84      0.18      0.29        62
+",62
+3,5,winding break fault,62,Test,0.11290322580645161,0.3333333333333333,0.2333333333333333,0.2745098039215686,0.13282732447817835,[1. 0. 0. 0. 0. 0.],[0.7 0.  0.  0.  0.  0. ],[0.82352941 0.         0.         0.         0.         0.        ],[0.7 0.  0.  0.  0.  0. ],"[[ 7  0  3  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0 52  0  0  0]
+ [ 0  0  0  0  0  0]]","                     precision    recall  f1-score   support
+
+           No fault       1.00      0.70      0.82        10
+  overvoltage fault       0.00      0.00      0.00         0
+ single phase fault       0.00      0.00      0.00         0
+ undervoltage fault       0.00      0.00      0.00         0
+winding break fault       0.00      0.00      0.00        52
+ windingshort fault       0.00      0.00      0.00         0
+
+           accuracy                           0.11        62
+          macro avg       0.17      0.12      0.14        62
+       weighted avg       0.16      0.11      0.13        62
+",62
+4,7,overvoltage fault,62,Test,0.9838709677419355,0.9545454545454546,0.9903846153846154,0.9713361072584373,0.9841766960464111,[0.90909091 1.         0.         0.         0.         0.        ],[1.         0.98076923 0.         0.         0.         0.        ],[0.95238095 0.99029126 0.         0.         0.         0.        ],[1.         0.98076923 0.         0.         0.         0.        ],"[[10  0  0  0  0  0]
+ [ 1 51  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]]","                     precision    recall  f1-score   support
+
+           No fault       0.91      1.00      0.95        10
+  overvoltage fault       1.00      0.98      0.99        52
+ single phase fault       0.00      0.00      0.00         0
+ undervoltage fault       0.00      0.00      0.00         0
+winding break fault       0.00      0.00      0.00         0
+ windingshort fault       0.00      0.00      0.00         0
+
+           accuracy                           0.98        62
+          macro avg       0.32      0.33      0.32        62
+       weighted avg       0.99      0.98      0.98        62
+",62
+5,9,undervoltage fault,62,Test,0.16129032258064516,0.049019607843137254,0.25,0.08196721311475409,0.052882072977260705,[0.19607843 0.         0.         0.         0.         0.        ],[1. 0. 0. 0. 0. 0.],[0.32786885 0.         0.         0.         0.         0.        ],[1. 0. 0. 0. 0. 0.],"[[10  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]
+ [41  8  0  0  0  3]
+ [ 0  0  0  0  0  0]
+ [ 0  0  0  0  0  0]]","                     precision    recall  f1-score   support
+
+           No fault       0.20      1.00      0.33        10
+  overvoltage fault       0.00      0.00      0.00         0
+ single phase fault       0.00      0.00      0.00         0
+ undervoltage fault       0.00      0.00      0.00        52
+winding break fault       0.00      0.00      0.00         0
+ windingshort fault       0.00      0.00      0.00         0
+
+           accuracy                           0.16        62
+          macro avg       0.03      0.17      0.05        62
+       weighted avg       0.03      0.16      0.05        62
+",62

@@ -1,0 +1,12 @@
+event_id,fault_type,n_samples,start_idx,end_idx
+0,No fault,2000,0,1999
+1,single phase fault,125,2000,2124
+2,No fault,2375,2125,4499
+3,windingshort fault,125,4500,4624
+4,No fault,2375,4625,6999
+5,winding break fault,125,7000,7124
+6,No fault,2375,7125,9499
+7,overvoltage fault,125,9500,9624
+8,No fault,2375,9625,11999
+9,undervoltage fault,125,12000,12124
+10,No fault,375,12125,12499

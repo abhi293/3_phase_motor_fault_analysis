@@ -276,3 +276,120 @@ def load_data(filepath,
     data_dict = loader.load_and_prepare(filepath, test_size, val_size)
     
     return data_dict, loader
+
+
+def load_data_for_lofeo(filepath,
+                        window_length=64,
+                        prediction_horizon=10,
+                        stride=1,
+                        reset_at_fault_transition=True,
+                        min_event_length=10,
+                        n_folds=None):
+    """
+    Load data for Leave-One-Fault-Event-Out cross-validation.
+    
+    This is the PROPER way to evaluate temporal fault prediction:
+      - No temporal leakage
+      - True deployment scenario
+      - All classes available during training
+    
+    Args:
+        filepath: path to CSV
+        window_length: W - past samples
+        prediction_horizon: Δ - future prediction steps
+        stride: window stride
+        reset_at_fault_transition: avoid crossing boundaries
+        min_event_length: minimum samples for valid event
+        n_folds: number of folds (None = all events)
+        
+    Returns:
+        folds: list of fold dictionaries with train/test data
+        loader: TemporalDataLoader instance
+        event_stats: DataFrame with event statistics
+    """
+    from .event_based_split import (
+        identify_fault_events,
+        get_event_statistics,
+        create_lofeo_folds,
+        apply_lofeo_to_windows,
+        print_lofeo_summary
+    )
+    
+    # Load raw data
+    print(f"\n{'='*80}")
+    print("FUTURE FAULT PREDICTION DATA PREPARATION (EVENT-BASED)")
+    print(f"{'='*80}\n")
+    
+    print(f"[1/6] Loading data from {filepath}...")
+    df = pd.read_csv(filepath)
+    print(f"   ✓ Loaded {len(df)} samples")
+    
+    # Identify fault events
+    print(f"\n[2/6] Identifying fault events...")
+    df = identify_fault_events(df, label_column='Fault', min_event_length=min_event_length)
+    event_stats = get_event_statistics(df, label_column='Fault')
+    
+    n_events = len(event_stats)
+    print(f"   ✓ Identified {n_events} distinct fault events")
+    print(f"\n   Event Statistics:")
+    for _, row in event_stats.iterrows():
+        print(f"     Event {row['event_id']:2d}: {row['fault_type']:25s} ({row['n_samples']:5d} samples)")
+    
+    # Create windowed data (but don't split yet)
+    print(f"\n[3/6] Creating temporal windows...")
+    loader = TemporalDataLoader(
+        window_length=window_length,
+        prediction_horizon=prediction_horizon,
+        stride=stride,
+        reset_at_fault_transition=reset_at_fault_transition
+    )
+    
+    # Prepare windows from full dataset
+    loader.label_encoder.fit(df['Fault'])
+    loader.n_classes = len(loader.label_encoder.classes_)
+    loader.class_names = loader.label_encoder.classes_
+    
+    df['Fault_Encoded'] = loader.label_encoder.transform(df['Fault'])
+    currents = df[['Ir', 'Iy', 'Ib']].values
+    currents_normalized = loader.scaler.fit_transform(currents)
+    
+    print(f"   • Window length (W): {window_length} samples")
+    print(f"   • Prediction horizon (Δ): {prediction_horizon} samples")
+    print(f"   • Stride: {stride}")
+    
+    X_windows, y_labels, window_indices = loader._create_windows(
+        currents_normalized,
+        df['Fault_Encoded'].values,
+        df['Fault'].values
+    )
+    
+    print(f"   ✓ Generated {len(X_windows)} temporal sequences")
+    print(f"   ✓ Input shape: {X_windows.shape}")
+    
+    # Create LOFEO folds
+    print(f"\n[4/6] Creating LOFEO cross-validation folds...")
+    folds = create_lofeo_folds(df, label_column='Fault', n_folds=n_folds)
+    print(f"   ✓ Created {len(folds)} folds")
+    
+    # Apply folds to windowed data
+    print(f"\n[5/6] Applying folds to windowed data...")
+    windowed_folds = apply_lofeo_to_windows(X_windows, y_labels, window_indices, folds)
+    
+    # Add metadata to each fold
+    for fold in windowed_folds:
+        fold['n_classes'] = loader.n_classes
+        fold['class_names'] = list(loader.class_names)
+        fold['input_shape'] = X_windows.shape[1:]
+    
+    print(f"   ✓ All folds prepared")
+    
+    # Print summary
+    print(f"\n[6/6] LOFEO setup complete")
+    print_lofeo_summary(windowed_folds, loader.class_names)
+    
+    print(f"\n{'='*80}")
+    print("✓ EVENT-BASED DATA PREPARATION COMPLETE")
+    print(f"{'='*80}\n")
+    
+    return windowed_folds, loader, event_stats
+
