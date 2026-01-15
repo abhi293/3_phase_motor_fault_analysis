@@ -495,7 +495,7 @@ def main():
     plt.savefig(os.path.join(output_dir, 'lofeo_summary_table.png'), dpi=300, bbox_inches='tight')
     plt.close()
     
-    print(f"\n  ✓ Generated 6 visualization types:")
+    print(f"\n  [OK] Generated 6 visualization types:")
     print(f"    - Model comparison charts (4 metrics)")
     print(f"    - Per-fold performance curves")
     print(f"    - Mean ± Std error bars")
@@ -516,3 +516,8 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+##how to run?
+##  python main_lofeo.py --models all --window 64 --horizon 10 --epochs 50 --n_folds 6 (max results)
+## quick results : python main_lofeo.py --models tcn --window 64 --horizon 10 --epochs 50 --n_folds 3

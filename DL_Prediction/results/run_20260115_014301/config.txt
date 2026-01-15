@@ -1,0 +1,31 @@
+Configuration:
+================================================================================
+batch_size: 32
+conv_filters: [64, 128]
+conv_kernel: 3
+data: ../3_phase_different_faults_simulation.csv
+dense_units: 64
+dropout: 0.3
+early_stopping: 10
+epochs: 30
+gru_units: [128, 64]
+horizon: 10
+horizon_analysis: False
+horizon_model: tcn
+learning_rate: 0.001
+lstm_units: [128, 64]
+models: ['tcn']
+output_dir: results
+pool_size: 2
+recurrent_dropout: 0.2
+reduce_lr_patience: 5
+reset_at_fault: True
+save_models: True
+stride: 1
+tcn_blocks: 4
+tcn_filters: 64
+tcn_kernel: 3
+test_size: 0.15
+val_size: 0.15
+verbose: 1
+window: 64

@@ -184,10 +184,16 @@ class TCNModel:
         # Create model
         self.model = Model(inputs=inputs, outputs=outputs, name='TCN_FaultPredictor')
         
+        # Use standard cross-entropy (PROVEN TO WORK)
+        loss_fn = keras.losses.SparseCategoricalCrossentropy(from_logits=False)
+        
         # Compile
         self.model.compile(
-            optimizer=keras.optimizers.Adam(learning_rate=self.learning_rate),
-            loss='sparse_categorical_crossentropy',
+            optimizer=keras.optimizers.Adam(
+                learning_rate=self.learning_rate,
+                clipnorm=1.0  # Gradient clipping for stability
+            ),
+            loss=loss_fn,
             metrics=['accuracy']
         )
         

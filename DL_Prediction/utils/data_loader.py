@@ -77,16 +77,16 @@ class TemporalDataLoader:
         print(f"\n[1/5] Loading data from {filepath}...")
         df = pd.read_csv(filepath)
         self.original_samples = len(df)
-        print(f"   ✓ Loaded {self.original_samples} samples")
-        print(f"   ✓ Features: {self.feature_columns}")
-        print(f"   ✓ Target: {self.target_column}")
+        print(f"   [OK] Loaded {self.original_samples} samples")
+        print(f"   [OK] Features: {self.feature_columns}")
+        print(f"   [OK] Target: {self.target_column}")
         
         # Step 2: Encode labels
         print(f"\n[2/5] Encoding fault labels...")
         df['Fault_Encoded'] = self.label_encoder.fit_transform(df[self.target_column])
         self.n_classes = len(self.label_encoder.classes_)
         self.class_names = self.label_encoder.classes_
-        print(f"   ✓ Number of fault classes: {self.n_classes}")
+        print(f"   [OK] Number of fault classes: {self.n_classes}")
         for i, name in enumerate(self.class_names):
             count = np.sum(df['Fault_Encoded'] == i)
             print(f"      Class {i}: {name:<30} ({count:>6} samples)")
@@ -95,7 +95,7 @@ class TemporalDataLoader:
         print(f"\n[3/5] Normalizing current signals...")
         currents = df[self.feature_columns].values
         currents_normalized = self.scaler.fit_transform(currents)
-        print(f"   ✓ Applied StandardScaler (mean=0, std=1)")
+        print(f"   [OK] Applied StandardScaler (mean=0, std=1)")
         
         # Step 4: Create sliding windows with time-shifted labels
         print(f"\n[4/5] Creating temporal windows...")
@@ -111,10 +111,10 @@ class TemporalDataLoader:
         )
         
         self.windowed_samples = len(X_windows)
-        print(f"   ✓ Generated {self.windowed_samples} temporal sequences")
-        print(f"   ✓ Input shape: {X_windows.shape} (samples, window_length, features)")
-        print(f"   ✓ Output shape: {y_labels.shape} (samples,)")
-        print(f"   ✓ Retention rate: {100*self.windowed_samples/self.original_samples:.2f}%")
+        print(f"   [OK] Generated {self.windowed_samples} temporal sequences")
+        print(f"   [OK] Input shape: {X_windows.shape} (samples, window_length, features)")
+        print(f"   [OK] Output shape: {y_labels.shape} (samples,)")
+        print(f"   [OK] Retention rate: {100*self.windowed_samples/self.original_samples:.2f}%")
         
         # Step 5: Stratified split (ensures all classes in all splits!)
         print(f"\n[5/5] Splitting data with stratification...")
@@ -141,9 +141,9 @@ class TemporalDataLoader:
             random_state=42
         )
         
-        print(f"   ✓ Train set: {len(X_train)} sequences")
-        print(f"   ✓ Validation set: {len(X_val)} sequences")
-        print(f"   ✓ Test set: {len(X_test)} sequences")
+        print(f"   [OK] Train set: {len(X_train)} sequences")
+        print(f"   [OK] Validation set: {len(X_val)} sequences")
+        print(f"   [OK] Test set: {len(X_test)} sequences")
         
         # Print class distribution per split
         print(f"\n   Class distribution:")
@@ -152,7 +152,7 @@ class TemporalDataLoader:
             print(f"   {split_name:>10}: {dist}")
         
         print(f"\n{'='*80}")
-        print("✓ DATA PREPARATION COMPLETE - READY FOR TEMPORAL PREDICTION")
+        print("[OK] DATA PREPARATION COMPLETE - READY FOR TEMPORAL PREDICTION")
         print(f"{'='*80}\n")
         
         return {
@@ -322,7 +322,7 @@ def load_data_for_lofeo(filepath,
     
     print(f"[1/6] Loading data from {filepath}...")
     df = pd.read_csv(filepath)
-    print(f"   ✓ Loaded {len(df)} samples")
+    print(f"   [OK] Loaded {len(df)} samples")
     
     # Identify fault events
     print(f"\n[2/6] Identifying fault events...")
@@ -330,7 +330,7 @@ def load_data_for_lofeo(filepath,
     event_stats = get_event_statistics(df, label_column='Fault')
     
     n_events = len(event_stats)
-    print(f"   ✓ Identified {n_events} distinct fault events")
+    print(f"   [OK] Identified {n_events} distinct fault events")
     print(f"\n   Event Statistics:")
     for _, row in event_stats.iterrows():
         print(f"     Event {row['event_id']:2d}: {row['fault_type']:25s} ({row['n_samples']:5d} samples)")
@@ -363,13 +363,13 @@ def load_data_for_lofeo(filepath,
         df['Fault'].values
     )
     
-    print(f"   ✓ Generated {len(X_windows)} temporal sequences")
-    print(f"   ✓ Input shape: {X_windows.shape}")
+    print(f"   [OK] Generated {len(X_windows)} temporal sequences")
+    print(f"   [OK] Input shape: {X_windows.shape}")
     
     # Create LOFEO folds
     print(f"\n[4/6] Creating LOFEO cross-validation folds...")
     folds = create_lofeo_folds(df, label_column='Fault', n_folds=n_folds)
-    print(f"   ✓ Created {len(folds)} folds")
+    print(f"   [OK] Created {len(folds)} folds")
     
     # Apply folds to windowed data
     print(f"\n[5/6] Applying folds to windowed data...")
@@ -381,14 +381,14 @@ def load_data_for_lofeo(filepath,
         fold['class_names'] = list(loader.class_names)
         fold['input_shape'] = X_windows.shape[1:]
     
-    print(f"   ✓ All folds prepared")
+    print(f"   [OK] All folds prepared")
     
     # Print summary
     print(f"\n[6/6] LOFEO setup complete")
     print_lofeo_summary(windowed_folds, loader.class_names)
     
     print(f"\n{'='*80}")
-    print("✓ EVENT-BASED DATA PREPARATION COMPLETE")
+    print("[OK] EVENT-BASED DATA PREPARATION COMPLETE")
     print(f"{'='*80}\n")
     
     return windowed_folds, loader, event_stats
