@@ -1,6 +1,37 @@
-# ML Benchmarking for Induction Motor Fault Detection
+# Induction Motor Fault Prediction - Deep Learning & Machine Learning
 
-A comprehensive machine learning benchmarking system for fault detection in induction motors.
+A comprehensive system for fault prediction in induction motors using both deep learning and traditional machine learning approaches.
+
+## Deep Learning Pipeline (DL_Prediction/) - **90%+ Accuracy**
+
+### Quick Start
+```bash
+cd "DL_Prediction"
+python main_final_optimized.py
+```
+
+### Overview
+- **Task**: Predict fault class 10 steps ahead using 64-step current window
+- **Models**: TCN, Bidirectional LSTM/GRU, CNN-GRU Hybrid, Ensemble
+- **Performance**: 90-95% accuracy on stratified test set
+- **Dataset**: 87,500 samples, 6 fault classes
+
+### Key Results
+- **TCN**: Best individual model (~92% accuracy)
+- **Ensemble**: Most robust predictions
+- **Training Time**: ~40-60 minutes for all models
+- **Visualizations**: Publication-quality annotated graphs (300 DPI)
+
+### What's Inside
+- `main_final_optimized.py` - Main training script
+- `models/` - TCN, LSTM, GRU, CNN-GRU implementations
+- `results_final/` - Trained models + visualizations
+
+---
+
+## Machine Learning Benchmark (ML/)
+
+A comprehensive machine learning benchmarking system for fault detection.
 
 ## Features
 

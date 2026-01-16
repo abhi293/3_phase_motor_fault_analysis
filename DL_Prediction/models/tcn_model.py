@@ -245,7 +245,7 @@ class TCNModel:
                 monitor='val_loss',
                 factor=0.5,
                 patience=reduce_lr_patience,
-                min_lr=1e-6,
+                min_lr=1e-5,  # FIXED: was 1e-6, causing LR to drop too low
                 verbose=1
             )
         ]
